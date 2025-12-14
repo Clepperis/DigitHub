@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitHub | Mokyklų tinklas, plečiantis horizontus</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="description"
+        content="DigitHub įgalina trumpalaikius mokinių mainus tarp Lietuvos mokyklų. Saugi ir struktūruota galimybė pažinti kitokias mokymosi aplinkas.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="DigitHub Logo" class="nav-logo">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Meniu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links">
+                <a href="about.html">Apie mus</a>
+                <a href="programs.html">Veikla</a>
+                <a href="registration.html" class="btn btn-primary small">Išankstinė registracija</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">Koncepcijos stadija</div>
+                <h1>Atrask kitas Lietuvos mokyklas</h1>
+                <p>Išbandyk naujus mokymo metodus ir aplinkas neišvykdamas iš šalies. „DigitHub“ sujungia Lietuvos
+                    mokinius sklandiems trumpalaikiams mainams.</p>
+                <div class="hero-actions">
+                    <a href="registration.html" class="btn btn-primary">Prisijungti</a>
+                    <a href="about.html" class="btn btn-secondary">Sužinokite daugiau</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="images/hero.png" alt="Mokiniai bendradarbiauja tarp mokyklų" class="hero-image"
+                    id="hero-img-main">
+                <div class="floating-card card-1">
+                    <i data-lucide="map-pin"></i>
+                    <span>Susisiek su bet kuria mokykla</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i data-lucide="calendar"></i>
+                    <span>Lankstūs 1-5 dienų vizitai</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-glow"></div>
+    </section>
+
+    <!-- Brief Introduction / Teaser -->
+    <section class="section-padding center">
+        <div class="container" style="max-width: 800px;">
+            <h2>Kodėl DigitHub?</h2>
+            <p class="lead">Mes tikime, kad švietimas neturi sienų.</p>
+            <p>Sujungiame mokyklas į vieną tinklą, leidžiantį mokiniams ir mokytojams laisvai judėti, mokytis ir
+                dalintis patirtimi.</p>
+
+            <div style="margin-top: 3rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <div class="content-box" style="flex: 1; min-width: 250px;">
+                    <i data-lucide="book-open"
+                        style="width: 40px; height: 40px; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3>Mūsų misija</h3>
+                    <p>Skaitykite apie mūsų viziją ir sprendžiamas problemas.</p>
+                    <a href="about.html"
+                        style="color: var(--primary-color); font-weight: 600; text-decoration: none; margin-top: 1rem; display: inline-block;">Skaityti
+                        daugiau &rarr;</a>
+                </div>
+                <div class="content-box" style="flex: 1; min-width: 250px;">
+                    <i data-lucide="layers"
+                        style="width: 40px; height: 40px; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                    <h3>Mainų programos</h3>
+                    <p>Sužinokite apie galimus mainų formatus ir jų naudą.</p>
+                    <a href="programs.html"
+                        style="color: var(--secondary-color); font-weight: 600; text-decoration: none; margin-top: 1rem; display: inline-block;">Žiūrėti
+                        programas &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="section-padding center bg-light">
+        <div class="container">
+            <div class="content-box highlight-box" style="max-width: 800px; margin: 0 auto;">
+                <h2>Būkite pirmieji</h2>
+                <p>Užsiregistruokite dabar, kad gautumėte išankstinę prieigą.</p>
+                <div style="margin-top: 2rem;">
+                    <a href="registration.html" class="btn btn-primary">Prisijungti prie laukiančiųjų</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="DigitHub Logo" class="footer-logo">
+                <p>Jungiame švietimą šviesesnei ateičiai.</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privatumo politika</a>
+                <a href="terms.html">Taisyklės</a>
+                <a href="#">Kontaktai</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2024 DigitHub. Visos teisės saugomos.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

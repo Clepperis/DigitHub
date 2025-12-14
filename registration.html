@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitHub | Registracija</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="DigitHub Logo" class="nav-logo">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Meniu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links">
+                <a href="about.html">Apie mus</a>
+                <a href="programs.html">Veikla</a>
+                <a href="index.html">Grįžti į pradžią</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="section-padding"
+        style="padding-top: 8rem; min-height: 90vh; display: flex; align-items: center; justify-content: center;">
+        <div class="container">
+            <div class="form-wrapper glass" style="margin: 0 auto; width: 100%; max-width: 600px;">
+                <div class="form-header center">
+                    <h2>Prisijunk prie „DigitHub“</h2>
+                    <p>Užpildykite formą norėdami gauti išankstinę prieigą.</p>
+                </div>
+
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-target="student-form">Mokiniams</button>
+                    <button class="tab-btn" data-target="school-form">Mokykloms</button>
+                </div>
+
+                <div class="form-content">
+                    <!-- Student Form -->
+                    <form id="student-form" class="signup-form active">
+                        <div class="form-group">
+                            <label for="s-name">Vardas Pavardė</label>
+                            <input type="text" id="s-name" placeholder="Emilis Jonaitis" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="s-email">El. paštas</label>
+                            <input type="email" id="s-email" placeholder="emilis@pavyzdys.lt" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="s-city">Miestas</label>
+                            <input type="text" id="s-city" placeholder="Vilnius" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="s-school">Dabartinė mokykla</label>
+                            <input type="text" id="s-school" placeholder="Vilniaus licėjus" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="s-grade">Klasė</label>
+                            <select id="s-grade" required>
+                                <option value="" disabled selected>Pasirinkite klasę</option>
+                                <option value="9">9 klasė (I gimnazijos)</option>
+                                <option value="10">10 klasė (II gimnazijos)</option>
+                                <option value="11">11 klasė (III gimnazijos)</option>
+                                <option value="12">12 klasė (IV gimnazijos)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Prisijungti prie laukiančiųjų</button>
+                    </form>
+
+                    <!-- School Form -->
+                    <form id="school-form" class="signup-form">
+                        <div class="form-group">
+                            <label for="t-name">Kontaktinis asmuo</label>
+                            <input type="text" id="t-name" placeholder="Vardenis Pavardenis" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-email">Darbo el. paštas</label>
+                            <input type="email" id="t-email" placeholder="info@mokykla.lt" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-city">Miestas</label>
+                            <input type="text" id="t-city" placeholder="Kaunas" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-school">Mokyklos pavadinimas</label>
+                            <input type="text" id="t-school" placeholder="Kauno jėzuitų gimnazija" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-role">Pareigos</label>
+                            <select id="t-role" required>
+                                <option value="" disabled selected>Pasirinkite pareigas</option>
+                                <option value="teacher">Mokytojas</option>
+                                <option value="admin">Administratorius/Direktorius</option>
+                                <option value="coordinator">Projekto koordinatorius</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Registruoti mokyklą</button>
+                    </form>
+
+                    <div id="success-message" class="success-message hidden">
+                        <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                        <h3>Jūs jau sąraše!</h3>
+                        <p>Ačiū, kad domitės „DigitHub“. Susisieksime su jumis, kai tik platforma startuos.</p>
+                        <button class="btn btn-secondary small" id="reset-form">Registruoti kitą</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="DigitHub Logo" class="footer-logo">
+                <p>Jungiame švietimą šviesesnei ateičiai.</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privatumo politika</a>
+                <a href="terms.html">Taisyklės</a>
+                <a href="#">Kontaktai</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2024 DigitHub. Visos teisės saugomos.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

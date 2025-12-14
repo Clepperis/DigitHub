@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitHub | Admin Dashboard</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="DigitHub Logo" class="nav-logo">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Meniu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links">
+                <a href="about.html">Apie mus</a>
+                <a href="programs.html">Veikla</a>
+                <a href="index.html">Grįžti į pradžią</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 8rem; padding-bottom: 5rem;">
+
+        <!-- Login Overlay -->
+        <div id="login-overlay"
+            style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #F8FAFC; z-index: 2000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            <div class="content-box highlight-box"
+                style="padding: 3rem; max-width: 400px; width: 90%; text-align: center;">
+                <h2>Administratoriaus prisijungimas</h2>
+                <p>Įveskite PIN kodą</p>
+                <input type="password" id="admin-pin" class="form-control"
+                    style="width: 100%; padding: 10px; font-size: 1.2rem; text-align: center; margin-bottom: 1rem; border: 1px solid var(--gray-light); border-radius: 8px;">
+                <button id="login-btn" class="btn btn-primary full-width">Prisijungti</button>
+                <p id="login-error" style="color: red; display: none; margin-top: 1rem;">Neteisingas PIN kodas!</p>
+            </div>
+        </div>
+
+        <div class="content-box highlight-box hidden" id="admin-content">
+            <div class="form-header center">
+                <h2>Registracijų sąrašas</h2>
+                <p>Vietoje saugomi duomenys (LocalStorage)</p>
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <button id="clear-db" class="btn btn-secondary small">Išvalyti duomenis</button>
+            </div>
+
+            <div class="tabs-wrapper" style="margin-bottom: 2rem;">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-view="students">Mokiniai</button>
+                    <button class="tab-btn" data-view="schools">Mokyklos</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <!-- Students Table -->
+                <table id="students-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Vardas</th>
+                            <th>Miestas</th>
+                            <th>Mokykla</th>
+                            <th>Klasė</th>
+                            <th>El. paštas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+
+                <!-- Schools Table -->
+                <table id="schools-table" class="data-table hidden">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Kontaktas</th>
+                            <th>Miestas</th>
+                            <th>Mokykla</th>
+                            <th>Pareigos</th>
+                            <th>El. paštas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="empty-state" class="center hidden" style="padding: 3rem;">
+                <h3>Registracijų nerasta</h3>
+                <p>Kol kas niekas neužsiregistravo.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline admin logic for simplicity
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentsTable = document.getElementById('students-table');
+            const schoolsTable = document.getElementById('schools-table');
+            const emptyState = document.getElementById('empty-state');
+            const btns = document.querySelectorAll('.tab-btn');
+
+            // Login Logic
+            const loginBtn = document.getElementById('login-btn');
+            const pinInput = document.getElementById('admin-pin');
+            const loginOverlay = document.getElementById('login-overlay');
+            const adminContent = document.getElementById('admin-content');
+            const errorMsg = document.getElementById('login-error');
+
+            loginBtn.addEventListener('click', () => {
+                if (pinInput.value === '1234') {
+                    loginOverlay.style.display = 'none';
+                    adminContent.classList.remove('hidden');
+                } else {
+                    errorMsg.style.display = 'block';
+                }
+            });
+
+            function renderTables() {
+                const students = JSON.parse(localStorage.getItem('digithub_students') || '[]');
+                const schools = JSON.parse(localStorage.getItem('digithub_schools') || '[]');
+
+                // Render Students
+                const sBody = studentsTable.querySelector('tbody');
+                sBody.innerHTML = '';
+                students.forEach(s => {
+                    const row = `<tr>
+                        <td>${new Date(s.date).toLocaleDateString()}</td>
+                        <td>${s.name}</td>
+                        <td>${s.city}</td>
+                        <td>${s.school}</td>
+                        <td>${s.grade}</td>
+                        <td>${s.email}</td>
+                    </tr>`;
+                    sBody.innerHTML += row;
+                });
+
+                // Render Schools
+                const tBody = schoolsTable.querySelector('tbody');
+                tBody.innerHTML = '';
+                schools.forEach(s => {
+                    const row = `<tr>
+                        <td>${new Date(s.date).toLocaleDateString()}</td>
+                        <td>${s.name}</td>
+                        <td>${s.city}</td>
+                        <td>${s.school}</td>
+                        <td>${s.role}</td>
+                        <td>${s.email}</td>
+                    </tr>`;
+                    tBody.innerHTML += row;
+                });
+
+                // Show/Hide Empty State logic simplified
+                if (students.length === 0 && schools.length === 0) {
+                    // emptyState.classList.remove('hidden'); // Optional: show if really empty
+                }
+            }
+
+            renderTables();
+
+            // Clear DB
+            document.getElementById('clear-db').addEventListener('click', () => {
+                if (confirm('Ar tikrai ištrinti visus duomenis?')) {
+                    localStorage.removeItem('digithub_students');
+                    localStorage.removeItem('digithub_schools');
+                    location.reload();
+                }
+            });
+
+            // Tabs
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    if (btn.dataset.view === 'students') {
+                        studentsTable.classList.remove('hidden');
+                        schoolsTable.classList.add('hidden');
+                    } else {
+                        studentsTable.classList.add('hidden');
+                        schoolsTable.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitHub | Veikla</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="DigitHub Logo" class="nav-logo">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Meniu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links">
+                <a href="about.html">Apie mus</a>
+                <a href="programs.html" class="active-link">Veikla</a>
+                <a href="registration.html" class="btn btn-primary small">Išankstinė registracija</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header center section-padding" style="padding-top: 8rem; padding-bottom: 2rem;">
+        <div class="container">
+            <h1>Veiklos Formatai</h1>
+            <p class="lead">Pasirinkite mainų tipą, kuris geriausiai atitinka jūsų lūkesčius.</p>
+        </div>
+    </section>
+
+    <!-- Features Grid (Moved from Index) -->
+    <section class="features section-padding">
+        <div class="container">
+            <div class="grid-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i data-lucide="repeat"></i></div>
+                    <h3>Trumpalaikiai mainai</h3>
+                    <p>Praleiskite 1–5 dienas kitoje mokykloje lankydami pamokas ir susipažindami su naujais
+                        bendraamžiais.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i data-lucide="flask-conical"></i></div>
+                    <h3>Teminės dienos</h3>
+                    <p>Dalyvaukite specializuotose dienose, skirtose konkretiems dalykams, pvz., mokslui, menams ar
+                        technologijoms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i data-lucide="users"></i></div>
+                    <h3>„Šešėliavimas“</h3>
+                    <p>Praleiskite dieną su mokiniu-partneriu ir patirkite jo mokyklinį gyvenimą bei rutiną.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i data-lucide="briefcase"></i></div>
+                    <h3>Projektinė veikla</h3>
+                    <p>Bendradarbiaukite bendruose projektuose su mokiniais iš kitų mokyklų.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits (Moved from Index) -->
+    <section class="benefits section-padding bg-light">
+        <div class="container">
+            <div class="row align-center">
+                <div class="col-half">
+                    <div class="benefits-visual">
+                        <div class="abstract-shape">
+                            <div class="stat-card">
+                                <span class="number">100%</span>
+                                <span class="label">Naujų perspektyvų</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-half">
+                    <h2>Kodėl verta?</h2>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i data-lucide="zap"></i></div>
+                        <div>
+                            <h4>Padidinkite motyvaciją</h4>
+                            <p>Aplinkos pakeitimas žadina smalsumą ir atnaujina susidomėjimą mokymusi.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i data-lucide="heart-handshake"></i></div>
+                        <div>
+                            <h4>Ugdykite socialinius įgūdžius</h4>
+                            <p>Naujų žmonių sutikimas ir prisitaikymas prie naujų taisyklių stiprina pasitikėjimą
+                                savimi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (New Content) -->
+    <section class="section-padding">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header center">
+                <h2>Dažniausiai užduodami klausimai</h2>
+            </div>
+
+            <div class="faq-item content-box" style="margin-bottom: 1rem; cursor: pointer;">
+                <h3 style="font-size: 1.1rem; display: flex; justify-content: space-between;">Ar dalyvavimas mokamas?
+                    <span class="toggle">+</span>
+                </h3>
+                <p class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-secondary);">Šiuo metu
+                    projektas yra koncepcijos stadijoje. Ateityje planuojamas minimalus narystės mokestis mokykloms arba
+                    finansavimas iš fondų.</p>
+            </div>
+
+            <div class="faq-item content-box" style="margin-bottom: 1rem; cursor: pointer;">
+                <h3 style="font-size: 1.1rem; display: flex; justify-content: space-between;">Ar reikia mokytojo
+                    sutikimo? <span class="toggle">+</span></h3>
+                <p class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-secondary);">Taip,
+                    kadangi mainai vyksta pamokų metu, būtinas mokyklos administracijos ir tėvų sutikimas.</p>
+            </div>
+
+            <div class="faq-item content-box" style="margin-bottom: 1rem; cursor: pointer;">
+                <h3 style="font-size: 1.1rem; display: flex; justify-content: space-between;">Kaip su transportu? <span
+                        class="toggle">+</span></h3>
+                <p class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-secondary);">Transportu
+                    į kitą mokyklą mokiniai usually rūpinasi patys arba organizuoja siunčianti mokykla (jei vyksta
+                    grupė).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-padding center bg-light">
+        <div class="container">
+            <h2>Pasiruošęs?</h2>
+            <br>
+            <a href="registration.html" class="btn btn-primary">Registruotis dabar</a>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="DigitHub Logo" class="footer-logo">
+                <p>Jungiame švietimą šviesesnei ateičiai.</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privatumo politika</a>
+                <a href="terms.html">Taisyklės</a>
+                <a href="#">Kontaktai</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2024 DigitHub. Visos teisės saugomos.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Simple FAQ Toggle Logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const p = item.querySelector('p');
+                const toggle = item.querySelector('.toggle');
+                if (p.style.display === 'none') {
+                    p.style.display = 'block';
+                    toggle.innerText = '-';
+                } else {
+                    p.style.display = 'none';
+                    toggle.innerText = '+';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

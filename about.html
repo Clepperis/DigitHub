@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitHub | Apie mus</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="DigitHub Logo" class="nav-logo">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Meniu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links">
+                <a href="about.html" class="active-link">Apie mus</a>
+                <a href="programs.html">Veikla</a>
+                <a href="registration.html" class="btn btn-primary small">Išankstinė registracija</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-header center section-padding" style="padding-top: 8rem; padding-bottom: 2rem;">
+        <div class="container">
+            <h1>Mūsų Misija</h1>
+            <p class="lead" style="max-width: 700px; margin: 0 auto;">Panaikinti sienas tarp mokyklų ir sukurti vieningą
+                Lietuvos švietimo bendruomenę.</p>
+        </div>
+    </section>
+
+    <!-- Challenge vs Solution (Moved from Index) -->
+    <section class="about section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-half">
+                    <div class="content-box">
+                        <h2 class="section-title">Iššūkis</h2>
+                        <p class="lead">Mokyklos dažnai veikia kaip uždaros sistemos.</p>
+                        <p>Mokiniai retai pamato, kaip mokomasi kitur. Tai riboja perspektyvą, socialinį augimą ir
+                            prisitaikymą. Tikime, kad kiekvienas mokinys nusipelno patirti įvairovę švietime.</p>
+                    </div>
+                </div>
+                <div class="col-half">
+                    <div class="content-box highlight-box">
+                        <h2 class="section-title">Sprendimas</h2>
+                        <p class="lead">Vartai į naujas patirtis.</p>
+                        <p>„DigitHub“ suteikia saugią, struktūruotą platformą mobilumui. Mes pasirūpiname koordinavimu,
+                            kad mokiniai galėtų susitelkti į mokymąsi, o mokytojai – į nukreipimą.</p>
+                        <ul class="check-list">
+                            <li><i data-lucide="check-circle"></i> Jokių akademinių trukdžių</li>
+                            <li><i data-lucide="check-circle"></i> Mokytojų kuruojamas procesas</li>
+                            <li><i data-lucide="check-circle"></i> Nacionalinis tinklas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (New Content) -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Kaip tai veikia?</h2>
+                <p>Paprastas kelias į naujas patirtis.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <h3>Registracija</h3>
+                    <p>Mokinys arba mokykla užpildo paraišką mūsų platformoje.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <h3>Suderinimas</h3>
+                    <p>Mes parenkame tinkamiausią partnerį pagal interesus ir vietą.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <h3>Mainai</h3>
+                    <p>Mokinys vyksta į 1-5 dienų vizitą kitoje mokykloje.</p>
+                </div>
+            </div>
+
+            <!-- Simple Timeline CSS (Inline for now, moving to CSS later if needed, but lets rely on grid styles) -->
+            <style>
+                .timeline {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 2rem;
+                    text-align: center;
+                    margin-top: 3rem;
+                }
+
+                .timeline-number {
+                    width: 50px;
+                    height: 50px;
+                    background: var(--primary-gradient);
+                    color: white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    margin: 0 auto 1.5rem auto;
+                }
+            </style>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="DigitHub Logo" class="footer-logo">
+                <p>Jungiame švietimą šviesesnei ateičiai.</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privatumo politika</a>
+                <a href="terms.html">Taisyklės</a>
+                <a href="#">Kontaktai</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2024 DigitHub. Visos teisės saugomos.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
